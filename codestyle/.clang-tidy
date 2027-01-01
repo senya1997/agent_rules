@@ -1,0 +1,50 @@
+# clang-tidy 21.1.8. Для общей конфигурации передавать путь через --config-file.
+Checks:
+  - '-*'
+  - 'clang-diagnostic-*'
+  - 'clang-analyzer-*'
+  - 'bugprone-*'
+  - 'cert-*'
+  - 'readability-*'
+  - 'performance-*'
+  - 'misc-redundant-expression'
+  - 'portability-avoid-pragma-once'
+HeaderFilterRegex: '.*'
+SystemHeaders: false
+
+CheckOptions:
+  readability-braces-around-statements.ShortStatementLines: 0
+
+  # Короткие технические имена rx, tx допустимы.
+  readability-identifier-length.MinimumVariableNameLength: 2
+  readability-identifier-length.MinimumParameterNameLength: 2
+
+  readability-identifier-naming.GetConfigPerFile: false
+  readability-identifier-naming.FunctionCase: lower_case
+  readability-identifier-naming.VariableCase: lower_case
+  readability-identifier-naming.ParameterCase: lower_case
+  readability-identifier-naming.MemberCase: lower_case
+  readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
+  readability-identifier-naming.EnumConstantCase: UPPER_CASE
+  # Суффиксы _t, _e и _u зависят от вида типа, общего суффикса у typedef нет.
+  readability-identifier-naming.TypedefCase: lower_case
+
+  # Локальные константы допускают оба регистра.
+  readability-identifier-naming.LocalConstantCase: lower_case
+  readability-identifier-naming.LocalConstantIgnoredRegexp: '^[A-Z][A-Z0-9_]*$'
+
+  # Исключение для callback определяется по имени, без проверки типа функции.
+  readability-identifier-naming.IgnoreMainLikeFunctions: true
+  readability-identifier-naming.PointerParameterCase: lower_case
+  readability-identifier-naming.PointerParameterSuffix: '_ptr'
+  readability-identifier-naming.PointerParameterIgnoredRegexp: '^[a-z][a-z0-9_]*_cb$'
+  readability-identifier-naming.LocalPointerCase: lower_case
+  readability-identifier-naming.LocalPointerSuffix: '_ptr'
+  readability-identifier-naming.LocalPointerIgnoredRegexp: '^[a-z][a-z0-9_]*_cb$'
+  # Иначе для T *const срабатывает правило локальных констант без суффикса.
+  readability-identifier-naming.LocalConstantPointerCase: lower_case
+  readability-identifier-naming.LocalConstantPointerSuffix: '_ptr'
+  readability-identifier-naming.LocalConstantPointerIgnoredRegexp: '^[a-z][a-z0-9_]*_cb$'
+  readability-identifier-naming.GlobalPointerCase: lower_case
+  readability-identifier-naming.GlobalPointerSuffix: '_ptr'
+  readability-identifier-naming.GlobalPointerIgnoredRegexp: '^[a-z][a-z0-9_]*_cb$'
