@@ -251,7 +251,7 @@ endpackage
       ...
   )
   ...
-  logic [TOA_WIDTH-1:0] toa
+  logic [TOA_WIDTH-1:0] toa;
   ...
   assign toa_o = toa;
   endmodule
@@ -274,13 +274,16 @@ endpackage
   ...
   logic [TOA_WIDTH-1:0] toa;
   ...
-  logic header_t header;
+  header_t header;
+
   always_comb begin 
       header.toa = toa;
       header.indx = ...;
       ...
   end
+
   ...
+
   assign header_o = header;
   endmodule
   ```
