@@ -1,0 +1,17 @@
++line-length=length:128
++endif-comment
++enum-name-style=style_regex:[a-z_0-9]+_e
++explicit-begin
++forbid-negative-array-dim
++interface-name-style=style_regex:[a-z_0-9]+_if
++legacy-generate-region
++legacy-genvar-declaration
++mismatched-labels
++numeric-format-string-style
++one-module-per-file
++parameter-name-style=localparam_style:;parameter_style:;localparam_style_regex:[A-Z0-9_]{1,40};parameter_style_regex:[A-Z0-9_]{1,40}
++port-name-suffix
++proper-parameter-declaration
++signal-name-style=style_regex:[a-z0-9_]{1,40}
++explicit-parameter-storage-type=exempt_type:string
++undersized-binary-literal=bin:true;oct:true;hex:true

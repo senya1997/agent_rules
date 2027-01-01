@@ -1,0 +1,1 @@
+waive --rule=port-name-suffix --regex="(?m)^[ \t]*[a-z0-9_]+_if([.][a-z0-9_]+_mp)?[ \t]+[a-z0-9_]+_if[ \t]*,?[ \t]*$"
