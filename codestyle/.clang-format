@@ -1,0 +1,35 @@
+# clang-format 21.1.8. Общие настройки для .c и .h без привязки к определению языка заголовка.
+IndentWidth: 4
+ContinuationIndentWidth: 4
+UseTab: Never
+ColumnLimit: 128
+
+BreakBeforeBraces: Attach
+# Проверять diff при добавлении скобок, особенно рядом с макросами.
+InsertBraces: true
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortEnumsOnASingleLine: false
+IndentCaseLabels: true
+# Однострочный case с return допустим, но break должен оставаться на отдельной строке.
+AllowShortCaseLabelsOnASingleLine: false
+
+SpaceBeforeParens: ControlStatements
+SpacesInParens: Never
+SpaceBeforeAssignmentOperators: true
+SpaceAfterCStyleCast: false
+Cpp11BracedListStyle: true
+PointerAlignment: Right
+
+SeparateDefinitionBlocks: Always
+MaxEmptyLinesToKeep: 1
+AlignConsecutiveAssignments: Consecutive
+AlignConsecutiveBitFields: Consecutive
+BitFieldColonSpacing: Both
+
+SortIncludes:
+  Enabled: false
+IncludeBlocks: Preserve
+ReflowComments: Never
